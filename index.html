@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CyberAware</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>CyberAware</span>
+            </div>
+            <nav class="menu">
+                <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+
+                <div class="user-actions">
+                    <div class="user-profile-wrapper" id="userProfileTrigger">
+                        <div class="header-avatar-initial" id="avatarInitial">M</div>
+
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <a href="/perfil/index.html"><i class="fas fa-user"></i> Perfil</a>
+                            <button onclick="fazerLogout()" class="btn-logout">
+                                <i class="fas fa-sign-out-alt"></i> Sair
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- BANNER -->
+            <section class="welcome-banner">
+                <div class="banner-text-container">
+                    <h1 id="user-greeting">Olá, Usuário</h1>
+                    <p>Ataques de Phishing não tiram férias. Treine sua percepção agora e proteja seus dados contra
+                        ameaças cibernéticas reais através das nossas simulações práticas.</p>
+                    <button class="btn-learn-more">Ver Meu Rank</button>
+                </div>
+            </section>
+
+            <div class="content-layout-grid">
+
+                <!-- treinamento e cards -->
+
+                <div class="left-column">
+
+
+                    <section class="stats-section">
+                        <div class="stats-container">
+                            <div class="section-header">
+                                <h2>Meus avanços</h2>
+                            </div>
+
+                            <div class="stats-grid">
+                                <div class="stat-card blue">
+                                    <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+                                    <div class="stat-info">
+                                        <span>Ataques Identificados</span>
+                                        <h3 id="stat-ataques">0</h3>
+                                    </div>
+                                    <i class="fas fa-shield-alt bg-decor"></i>
+                                </div>
+
+                                <div class="stat-card aquamarine">
+                                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                                    <div class="stat-info">
+                                        <span>Simulações Concluídas</span>
+                                        <h3 id="stat-simulacoes">0</h3>
+                                    </div>
+                                    <i class="fas fa-check-circle bg-decor"></i>
+                                </div>
+
+                                <div class="stat-card purple">
+                                    <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+                                    <div class="stat-info">
+                                        <span>Taxa de Precisão</span>
+                                        <h3 id="stat-precisao">0%</h3>
+                                    </div>
+                                    <i class="fas fa-bullseye bg-decor"></i>
+                                </div>
+
+                                <div class="stat-card orange">
+                                    <div class="stat-icon"><i class="fas fa-medal"></i></div>
+                                    <div class="stat-info">
+                                        <span>Nível de Defesa</span>
+                                        <h3 id="stat-nivel">Lv. 1</h3>
+                                    </div>
+                                    <i class="fas fa-medal bg-decor"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="modulo-section">
+                        <div class="section-header">
+                            <h2>Treinamentos Disponíveis</h2>
+                            <a href="#" class="view-all-link">Ver todos</a>
+                        </div>
+
+                        <div class="cards-grid">
+                            <div class="course-card">
+                                <div class="course-thumb thumb-phishing">
+                                    <span class="badge-card">Novo</span>
+                                </div>
+                                <div class="course-info">
+                                    <h4>Engenharia Social 101</h4>
+                                    <p>Aprenda a detectar e-mails falsos e sites maliciosos.</p>
+                                    <div class="card-meta">
+                                        <div class="user-group">
+                                            <img src="https://i.pravatar.cc/150?u=1" alt="user">
+                                            <img src="https://i.pravatar.cc/150?u=2" alt="user">
+                                            <img src="https://i.pravatar.cc/150?u=3" alt="user">
+                                            <span class="user-count">+12</span>
+                                        </div>
+                                        <span class="exercise-count"><i class="fas fa-list-ol"></i> 3 Exercícios</span>
+                                    </div>
+                                    <div class="card-footer">
+                                        <span class="xp-tag">+50 XP</span>
+                                        <a href="/exercicios/index.html" class="btn-play"
+                                            style="text-decoration: none;">
+                                            <i class="fas fa-play"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="course-card">
+                                <div class="course-thumb thumb-defense">
+                                    <span class="badge-card">Prática</span>
+                                </div>
+                                <div class="course-info">
+                                    <h4>Defesa de Perímetro</h4>
+                                    <p>Configure firewalls e proteja sua rede doméstica.</p>
+                                    <div class="card-meta">
+                                        <div class="user-group">
+                                            <img src="https://i.pravatar.cc/150?u=4" alt="user">
+                                            <img src="https://i.pravatar.cc/150?u=5" alt="user">
+                                            <span class="user-count">+8</span>
+                                        </div>
+                                        <span class="exercise-count"><i class="fas fa-list-ol"></i> 3 Exercícios</span>
+                                    </div>
+                                    <div class="card-footer">
+                                        <span class="xp-tag">+80 XP</span>
+                                        <button class="btn-play"><i class="fas fa-play"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="course-card">
+                                <div class="course-thumb thumb-access">
+                                    <span class="badge-card">Segurança</span>
+                                </div>
+                                <div class="course-info">
+                                    <h4>Proteção de Acessos</h4>
+                                    <p>Crie senhas robustas e domine a autenticação MFA.</p>
+                                    <div class="card-meta">
+                                        <div class="user-group">
+                                            <img src="https://i.pravatar.cc/150?u=6" alt="user">
+                                            <img src="https://i.pravatar.cc/150?u=7" alt="user">
+                                            <span class="user-count">+15</span>
+                                        </div>
+                                        <span class="exercise-count"><i class="fas fa-list-ol"></i> 3 Exercícios</span>
+                                    </div>
+                                    <div class="card-footer">
+                                        <span class="xp-tag">+60 XP</span>
+                                        <button class="btn-play"><i class="fas fa-play"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="right-sidebar-content">
+
+                    <!-- Rankink -->
+                    <section class="achievements-card">
+                        <div class="card-header">
+                            <h3>Ranking</h3>
+                        </div>
+
+                        <div class="ranking-podium" id="podium-container"></div>
+
+                        <div class="achievement-list" id="ranking-list"></div>
+                    </section>
+
+                    <!-- Conquista -->
+
+                    <section class="sales-card">
+                        <div class="card-header">
+                            <h3>Conquistas</h3>
+                        </div>
+                        <div class="achievement-list" id="lista-conquistas">
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // 1. RECUPERAÇÃO DE DADOS DO USUÁRIO
+        const usuarioSalvo = localStorage.getItem('usuarioLogado');
+        
+        if (!usuarioSalvo) {
+            window.location.href = "login/login.html";
+            return;
+        }
+
+        const usuario = JSON.parse(usuarioSalvo);
+
+        // --- 2. IDENTIDADE VISUAL (SAUDAÇÃO E AVATAR) ---
+        const saudacao = document.getElementById('user-greeting');
+        if (saudacao) {
+            let palavras = usuario.nome.toLowerCase().split(' ');
+            let nomeFormatado = palavras.map(p => p.charAt(0).toUpperCase() + p.slice(1));
+            let nomeCurto = nomeFormatado.slice(0, 2).join(' ');
+            saudacao.innerText = `Olá, ${nomeCurto}`;
+        }
+
+        const avatar = document.getElementById('avatarInitial');
+        if (avatar) {
+            avatar.innerText = usuario.nome.charAt(0).toUpperCase();
+        }
+
+        // --- 3. CARDS DE ESTATÍSTICAS DINÂMICOS ---
+        function atualizarCardsEstatisticas() {
+            // Nível (A cada 30 XP sobe um nível)
+            const nivel = Math.floor((usuario.xp || 0) / 30) + 1;
+            const elNivel = document.getElementById('stat-nivel');
+            if (elNivel) elNivel.innerText = `Lv. ${nivel}`;
+
+            // Simulações Concluídas (Verifica chaves que começam com "modulo_")
+            let modulosConcluidos = 0;
+            Object.keys(localStorage).forEach(key => {
+                if (key.startsWith('modulo_') && localStorage.getItem(key) === 'concluido') {
+                    modulosConcluidos++;
+                }
+            });
+            const elSimulacoes = document.getElementById('stat-simulacoes');
+            if (elSimulacoes) elSimulacoes.innerText = modulosConcluidos;
+
+            // Ataques Identificados (Métrica fictícia: 4 por módulo)
+            const elAtaques = document.getElementById('stat-ataques');
+            if (elAtaques) elAtaques.innerText = modulosConcluidos * 4;
+
+            // Taxa de Precisão (Baseada no XP)
+            const precisaoBase = 85;
+            const precisaoFinal = Math.min(precisaoBase + (usuario.xp / 10), 100);
+            const elPrecisao = document.getElementById('stat-precisao');
+            if (elPrecisao) elPrecisao.innerText = `${precisaoFinal.toFixed(0)}%`;
+        }
+        atualizarCardsEstatisticas();
+
+        // --- 4. LÓGICA DO RANKING (PÓDIO E LISTA) ---
+        const rankingUsuarios = [
+            { nome: usuario.nome + " (Você)", xp: usuario.xp || 0, foto: "" }, // Inclui você no ranking
+            { nome: "Irham M", xp: 250, foto: "https://i.pravatar.cc/150?u=1" },
+            { nome: "Hadi", xp: 198, foto: "https://i.pravatar.cc/150?u=2" },
+            { nome: "Ahmad", xp: 150, foto: "https://i.pravatar.cc/150?u=3" },
+            { nome: "Ana Silva", xp: 120, foto: "" }
+        ];
+
+        rankingUsuarios.sort((a, b) => b.xp - a.xp);
+
+        const podiumContainer = document.getElementById('podium-container');
+        const listContainer = document.getElementById('ranking-list');
+
+        if (podiumContainer && listContainer) {
+            const top3 = [rankingUsuarios[1], rankingUsuarios[0], rankingUsuarios[2]];
+            const classes = ['silver', 'gold', 'bronze'];
+            const badges = [2, 1, 3];
+
+            podiumContainer.innerHTML = top3.map((user, index) => `
+                <div class="podium-user ${classes[index]}">
+                    <div class="avatar-wrapper">
+                        ${index === 1 ? '<div class="crown"><i class="fas fa-crown"></i></div>' : ''}
+                        <img src="${user.foto || 'https://ui-avatars.com/api/?background=f3e8ff&color=7c3aed&name=' + user.nome}" alt="${user.nome}">
+                        <div class="badge">${badges[index]}</div>
+                    </div>
+                    <span class="user-name">${user.nome.split(' ')[0]}</span>
+                    <span class="user-xp">${user.xp} XP</span>
+                </div>
+            `).join('');
+
+            const restante = rankingUsuarios.slice(3);
+            const coresIniciais = ['bg-blue', 'bg-purple', 'bg-orange', 'bg-green'];
+
+            listContainer.innerHTML = restante.map((user, index) => `
+                <div class="achievement-item">
+                    <div class="user-initial-icon ${coresIniciais[index % coresIniciais.length]}">
+                        ${user.nome.charAt(0)}
+                    </div>
+                    <div class="achieve-info">
+                        <h4>${user.nome}</h4>
+                        <span>${user.xp} XP acumulados</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 5. LÓGICA DE CONQUISTAS (MÓDULOS CONCLUÍDOS) ---
+        const conquistasDisponiveis = [
+            { id: 'modulo_phishing', titulo: 'Mestre da Percepção', modulo: 'Engenharia Social 101', icone: 'fa-medal', cor: 'orange' },
+            { id: 'modulo_defesa', titulo: 'Guardião de Redes', modulo: 'Defesa de Perímetro', icone: 'fa-shield-alt', cor: 'purple' },
+            { id: 'modulo_acesso', titulo: 'Chave de Ouro', modulo: 'Proteção de Acessos', icone: 'fa-award', cor: 'blue' }
+        ];
+
+        const listaConquistas = document.getElementById('lista-conquistas');
+        if (listaConquistas) {
+            const conquistadas = conquistasDisponiveis.filter(c => localStorage.getItem(c.id) === 'concluido');
+
+            if (conquistadas.length === 0) {
+                listaConquistas.innerHTML = `<p style="font-size: 12px; color: #888; text-align: center; padding: 20px;">
+                    Você ainda não possui conquistas. Complete um módulo para começar!</p>`;
+            } else {
+                listaConquistas.innerHTML = conquistadas.map(item => `
+                    <div class="achievement-item">
+                        <div class="icon-box ${item.cor}"><i class="fas ${item.icone}"></i></div>
+                        <div class="achieve-info">
+                            <h4>${item.titulo}</h4>
+                            <span>Concluído em: ${item.modulo}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // --- 6. MENU DROPDOWN PERFIL ---
+        const trigger = document.getElementById('userProfileTrigger');
+        const dropdown = document.getElementById('profileDropdown');
+
+        if (trigger && dropdown) {
+            trigger.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                dropdown.classList.toggle('active');
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!trigger.contains(e.target)) {
+                    dropdown.classList.remove('active');
+                }
+            });
+        }
+    });
+
+    // FUNÇÃO DE LOGOUT
+    function fazerLogout() {
+        window.location.href = "login/login.html";
+    }
+</script>
+
+</body>
+
+</html>

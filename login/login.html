@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberAware - Login</title>
+    <link rel="stylesheet" href="/style/cadastro.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="cadastro-box">
+
+            <div class="cadastro-banner">
+                <div class="banner-content">
+                    <div class="logo">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h1>Bem-vindo de <br><span>Volta!</span></h1>
+                    <p>Continue sua jornada de treinamento e suba no ranking dos defensores cibernéticos.</p>
+                    <button class="btn-outline">Ver Ranking <i class="fas fa-trophy"></i></button>
+                </div>
+                <div class="slide-indicators">
+                    <span class="dot"></span>
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <div class="cadastro-form-container">
+                <div class="form-header">
+                    <h2>Login</h2>
+                    <p>Insira seus dados para acessar sua conta.</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="email">E-MAIL</label>
+                        <input type="email" id="email" placeholder="nome@exemplo.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="senha">SENHA</label>
+                        <input type="password" id="senha" placeholder="********" required>
+                    </div>
+
+                    <button type="button" class="btn-cadastro" onclick="fazerLogin()">ENTRAR</button>
+                </form>
+
+                <div class="form-footer">
+                    <p>Ainda não tem conta? <a href="/cadastro/cadastro.html">Cadastre-se</a></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function fazerLogin() {
+            const emailDigitado = document.getElementById('email').value;
+            const senhaDigitada = document.getElementById('senha').value;
+
+            // Verifica se os campos não estão vazios
+            if (!emailDigitado || !senhaDigitada) {
+                alert("Por favor, preencha todos os campos!");
+                return;
+            }
+
+            // 1. Busca o usuário que salvamos no cadastro através do LocalStorage
+            const usuarioSalvo = localStorage.getItem('usuarioLogado');
+
+            if (!usuarioSalvo) {
+                alert("Nenhum usuário encontrado no sistema. Por favor, cadastre-se!");
+                window.location.href = "/cadastro/cadastro.html"; // Redireciona para cadastro se não existir
+                return;
+            }
+
+            // Converte o texto do LocalStorage de volta para um objeto JS
+            const usuario = JSON.parse(usuarioSalvo);
+
+            // 2. Valida se os dados digitados batem com os salvos
+            if (emailDigitado === usuario.email && senhaDigitada === usuario.senha) {
+
+                // Feedback visual no botão para dar sensação de sistema real
+                const btn = document.querySelector('.btn-cadastro');
+                btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Autenticando...';
+                btn.style.pointerEvents = "none"; // Impede cliques duplos
+                btn.style.opacity = "0.8";
+
+                // Pequeno delay para simular a verificação de segurança
+               setTimeout(() => {
+    window.location.href = "../dashboard.html"; 
+}, 1200);
+
+            } else {
+                // Se errar, damos o alerta
+                alert("E-mail ou senha incorretos! Verifique seus dados.");
+            }
+        }
+
+        // EXTRA: Permite que o usuário dê "Enter" no teclado para logar
+        document.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                fazerLogin();
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+
+<script>
+    function fazerLogin() {
+        const emailDigitado = document.getElementById('email').value;
+        const senhaDigitada = document.getElementById('senha').value;
+
+        // 1. Busca o usuário que salvamos no cadastro
+        const usuarioSalvo = localStorage.getItem('usuarioLogado');
+
+        if (!usuarioSalvo) {
+            alert("Nenhum usuário encontrado. Por favor, cadastre-se primeiro!");
+            return;
+        }
+
+        const usuario = JSON.parse(usuarioSalvo);
+
+        // 2. Valida se os dados batem
+        if (emailDigitado === usuario.email && senhaDigitada === usuario.senha) {
+            // Feedback visual de carregamento
+            const btn = document.querySelector('.btn-cadastro');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Autenticando...';
+
+            setTimeout(() => {
+                window.location.href = "dashboard.html"; // Vai para a Dashboard
+            }, 1200);
+        } else {
+            alert("E-mail ou senha incorretos! Tente novamente.");
+        }
+    }
+</script>

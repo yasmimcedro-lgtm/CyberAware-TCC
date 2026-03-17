@@ -1,0 +1,189 @@
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --blue-gradient: linear-gradient(to right, #5c67f2, #2da4f2);
+    --text-main: #334155;
+    --text-muted: #94a3b8;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e0e7ff; /* Fundo suave atrás do box */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.cadastro-box {
+    display: flex;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    min-height: 550px;
+}
+
+/* --- BANNER ESQUERDO --- */
+.cadastro-banner {
+    flex: 1;
+    background: var(--blue-gradient);
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    position: relative;
+}
+
+.logo {
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+.cadastro-banner h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.cadastro-banner h1 span {
+    font-weight: 800;
+}
+
+.cadastro-banner p {
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: fit-content;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.slide-indicators {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.dot.active {
+    background: white;
+    width: 24px;
+}
+
+/* --- FORMULÁRIO DIREITO --- */
+.cadastro-form-container {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-header h2 {
+    font-size: 32px;
+    color: #4338ca;
+    margin: 0 0 10px 0;
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.input-group input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #f1f5f9;
+    padding: 10px 0;
+    font-size: 15px;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-bottom-color: #5c67f2;
+}
+
+.btn-cadastro {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: var(--blue-gradient);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 10px 15px -3px rgba(92, 103, 242, 0.4);
+    transition: transform 0.2s;
+}
+
+.btn-cadastro:hover {
+    transform: translateY(-2px);
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.form-footer p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.form-footer a {
+    color: #5c67f2;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Responsividade Básica */
+@media (max-width: 768px) {
+    .cadastro-box { flex-direction: column; }
+    .cadastro-banner { padding: 40px; }
+}

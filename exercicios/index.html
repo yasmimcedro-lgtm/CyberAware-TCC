@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador de Segurança - Phishing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style/exercicio.css">
+</head>
+
+<body>
+
+    <div class="main-viewport">
+        <div class="game-container">
+
+            <div class="hud-header">
+                <div class="profile-area">
+                    <div class="avatar-container">
+                        <svg class="progress-ring" width="60" height="60" viewBox="0 0 60 60">
+                            <circle class="progress-ring__background" stroke="#e8eaed" stroke-width="4" fill="none"
+                                cx="30" cy="30" r="28" />
+                            <circle class="progress-ring__bar" id="xp-ring-bar" stroke="#7c3aed" stroke-width="4"
+                                fill="none" cx="30" cy="30" r="28" stroke-linecap="round" transform="rotate(-90 30 30)"
+                                style="stroke-dasharray: 175.8; stroke-dashoffset: 175.8; transition: stroke-dashoffset 0.5s ease;" />
+                        </svg>
+
+                        <div class="avatar-inner" id="hud-avatar-box"
+                            style="background-color: #f3e8ff; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                            <span id="hud-user-initial"
+                                style="color: #7c3aed; font-weight: 800; font-size: 22px;">M</span>
+                            <div class="medal"></div>
+                        </div>
+
+                        <div id="level-display" class="level-badge">Lv. <span class="level-number">1</span></div>
+                    </div>
+
+                    <div class="user-stats">
+                        <h2 id="hud-user-name">Marilyn</h2>
+                        <div class="hearts">
+                        </div>
+                    </div>
+                </div>
+                <div class="timer-box">
+                    <i class="fas fa-stopwatch"></i> <span id="timer-display">25:00</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-steps" id="steps-container">
+                    <div class="step-bar"></div>
+                    <div class="step-bar"></div>
+                    <div class="step-bar"></div>
+                </div>
+                <div id="progresso-texto" style="font-size: 12px; color: #888; font-weight: 600;">1 / 3</div>
+                <div class="counter-pills">
+                    <div class="pill pill-red"><i class="fas fa-times"></i> 0</div>
+                    <div class="pill pill-green"><i class="fas fa-check"></i> 0 XP</div>
+                </div>
+            </div>
+
+            <!-- rota exercicio 1 -->
+            <div class="simulation-wrapper" id="container-exercicio">
+                <script>fetch('modulo1/exercicio1.html').then(r => r.text()).then(h => document.getElementById('container-exercicio').innerHTML = h);</script>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
+
+<script src="/javascript/exercicio.js"></script>

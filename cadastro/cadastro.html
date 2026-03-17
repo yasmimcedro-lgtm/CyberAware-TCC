@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberAware - Cadastro</title>
+    <link rel="stylesheet" href="/style/cadastro.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="cadastro-box">
+            
+            <div class="cadastro-banner">
+                <div class="banner-content">
+                    <div class="logo">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h1>Nós somos a <br><span>CyberAware</span></h1>
+                    <p>Treine sua percepção contra ataques cibernéticos e proteja seus dados de forma gamificada.</p>
+                    <button class="btn-outline">Saiba Mais <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="slide-indicators">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <div class="cadastro-form-container">
+                <div class="form-header">
+                    <h2>Olá!</h2>
+                    <p>Crie sua conta para começar o treinamento.</p>
+                </div>
+
+                <form id="cadastroForm">
+                    <div class="input-group">
+                        <label for="nome">NOME</label>
+                        <input type="text" id="nome" placeholder="Seu nome completo" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">E-MAIL</label>
+                        <input type="email" id="email" placeholder="nome@exemplo.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="senha">SENHA</label>
+                        <input type="password" id="senha" placeholder="********" required>
+                    </div>
+
+                    <button type="button" class="btn-cadastro" onclick="cadastrarUsuario()">CADASTRAR</button>
+                </form>
+
+                <div class="form-footer">
+                    <p>Já tem uma conta? <a href="/login/login.html">Entrar</a></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function cadastrarUsuario() {
+    // 1. Pega os elementos do HTML
+    const nomeInput = document.getElementById('nome');
+    const emailInput = document.getElementById('email');
+    const senhaInput = document.getElementById('senha');
+
+    // 2. Verifica se estão preenchidos
+    if (!nomeInput.value || !emailInput.value || !senhaInput.value) {
+        alert("Ops! Preencha todos os campos para continuar.");
+        return;
+    }
+
+    // 3. Cria o objeto do usuário com os dados iniciais do TCC
+    const usuario = {
+        nome: nomeInput.value,
+        email: emailInput.value,
+        senha: senhaInput.value, // No TCC simplificado salvamos assim
+        xp: 0,
+        nivel: 1,
+        ataques_identificados: 0,
+        simulacoes_concluidas: 0
+    };
+
+    // 4. Salva no LocalStorage (converte o objeto para texto)
+    localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
+
+    // 5. Feedback visual no botão
+    const btn = document.querySelector('.btn-cadastro');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Criando conta...';
+    btn.style.opacity = "0.7";
+    btn.disabled = true;
+
+    // 6. Redireciona após 1.5 segundos para a sua página principal
+    setTimeout(() => {
+        // AJUSTE AQUI: Se sua página principal se chamar index.html, mantenha assim. 
+        // Se estiver em outra pasta, use o caminho correto.
+        window.location.href = "../index.html"; 
+    }, 1500);
+}
+    </script>
+</body>
+</html>
